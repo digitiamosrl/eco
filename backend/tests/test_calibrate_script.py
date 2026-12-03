@@ -10,6 +10,7 @@ from scripts.calibrate import (
     calibrate,
     describe_basis,
     engagement_rate,
+    load_checkpoint,
     load_posts,
 )
 
@@ -130,3 +131,10 @@ async def test_checkpoint_keeps_failed_pairs_out_for_the_next_batch(tmp_path: Pa
     rows = [json.loads(line) for line in checkpoint.read_text("utf-8").splitlines()]
     assert fidelity is None and failed == 1
     assert len(rows) == 5 and "p5" not in {row["post"] for row in rows}
+
+
+def test_checkpoint_skips_a_line_truncated_by_a_shutdown(tmp_path: Path) -> None:
+    checkpoint = tmp_path / "risposte.jsonl"
+    full = '{"persona": "a", "post": "p1", "score": 3}'
+    checkpoint.write_text(f'{full}\n{{"persona": "b", "po', "utf-8")
+    assert load_checkpoint(checkpoint) == {("a", "p1"): 3}

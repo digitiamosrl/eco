@@ -78,13 +78,20 @@ def main() -> int:
         args.images / "fidelity-testo.json",
         args.images / "fidelity-immagini.json",
     )
-    print("Confronto, da backend/:")
+    # Un checkpoint per run: con lo stesso file i voti solo testo e con immagini si mescolano.
+    text_votes, image_votes = (
+        args.images / "voti-testo.jsonl",
+        args.images / "voti-immagini.jsonl",
+    )
+    print("Confronto a lotti, da backend/ (rilancia ogni comando finché scrive la fidelity):")
     print(
         f"  python -m scripts.calibrate --posts {out} --out {text_out}"
+        f" --checkpoint {text_votes} --batch 50"
         f' --no-images --note "{note}, solo testo"'
     )
     print(
         f"  python -m scripts.calibrate --posts {out} --out {image_out}"
+        f" --checkpoint {image_votes} --batch 50"
         f' --note "{note}, con immagini"'
     )
     return 0

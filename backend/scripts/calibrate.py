@@ -81,8 +81,15 @@ def load_checkpoint(path: Path | None) -> dict[tuple[str, str], int]:
     """Voti già dati, per (persona, post). Solo id e voto: niente testi."""
     if path is None or not path.exists():
         return {}
-    rows = [json.loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
-    return {(row["persona"], row["post"]): row["score"] for row in rows}
+    votes: dict[tuple[str, str], int] = {}
+    for line in path.read_text("utf-8").splitlines():
+        try:
+            row = json.loads(line)
+            votes[(row["persona"], row["post"])] = row["score"]
+        except (json.JSONDecodeError, KeyError, TypeError):
+            # Riga troncata da uno spegnimento: quella coppia si richiede al prossimo lotto.
+            continue
+    return votes
 
 
 async def _panel_scores(
