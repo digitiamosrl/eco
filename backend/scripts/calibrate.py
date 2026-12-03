@@ -3,6 +3,8 @@ l'engagement reale. Scrive `calibration.json` ({score, basis}), che ogni report 
 
 Non gira in pytest. Uso, da backend/ con OPENROUTER_API_KEY e PERSONA_MODEL nel .env:
     python -m scripts.calibrate
+A lotti, rilanciando lo stesso comando finché non scrive la fidelity:
+    python -m scripts.calibrate --checkpoint voti.jsonl --batch 50
 
 Il file dei post (versionato, `data/processed/published_posts.json`) è una lista di
 oggetti come `PublishedPost`; `image` è un percorso relativo al file stesso.
@@ -75,14 +77,31 @@ def describe_basis(posts: Sequence[PublishedPost]) -> str:
     return f"{len(posts)} post Digitiamo pubblicati, {_month(days[0])}–{_month(days[-1])}"
 
 
+def load_checkpoint(path: Path | None) -> dict[tuple[str, str], int]:
+    """Voti già dati, per (persona, post). Solo id e voto: niente testi."""
+    if path is None or not path.exists():
+        return {}
+    rows = [json.loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
+    return {(row["persona"], row["post"]): row["score"] for row in rows}
+
+
 async def _panel_scores(
     posts: Sequence[PublishedPost],
     stimuli: dict[str, Stimulus],
     responder: Responder,
     personas: Sequence[Persona],
     concurrency: int,
-) -> tuple[dict[str, list[int]], int]:
-    """Voti per post. Una coppia che fallisce si salta e si conta, non ferma la calibrazione."""
+    checkpoint: Path | None = None,
+    batch: int | None = None,
+) -> tuple[dict[str, list[int]], int, int]:
+    """Voti per post, risposte fallite e coppie rimaste per il prossimo lotto.
+
+    Una coppia che fallisce si salta e si conta, non ferma la calibrazione. Con un checkpoint
+    ogni voto si scrive appena arriva: un run fermato a metà non perde le risposte già date.
+    """
+    done = load_checkpoint(checkpoint)
+    pending = [(p, post) for p in personas for post in posts if (p.id, post.id) not in done]
+    asked = pending if batch is None else pending[:batch]
     semaphore = asyncio.Semaphore(concurrency)
 
     async def one(persona: Persona, post: PublishedPost) -> tuple[str, int | None]:
@@ -92,15 +111,23 @@ async def _panel_scores(
         except Exception as error:
             print(f"Saltato {persona.id} / {post.id}: {error}")
             return post.id, None
+        if response is not None and checkpoint is not None:
+            row = {"persona": persona.id, "post": post.id, "score": response.score}
+            with checkpoint.open("a", encoding="utf-8") as file:
+                file.write(json.dumps(row) + "\n")
         return post.id, None if response is None else response.score
 
-    results = await asyncio.gather(*(one(p, post) for p in personas for post in posts))
+    results = await asyncio.gather(*(one(p, post) for p, post in asked))
+    persona_ids = {p.id for p in personas}
     scores: dict[str, list[int]] = defaultdict(list)
+    for (persona_id, post_id), score in done.items():
+        if persona_id in persona_ids and post_id in stimuli:
+            scores[post_id].append(score)
     for post_id, score in results:
         if score is not None:
             scores[post_id].append(score)
     failed = sum(score is None for _, score in results)
-    return scores, failed
+    return scores, failed, len(pending) - len(asked)
 
 
 async def calibrate(
@@ -109,10 +136,19 @@ async def calibrate(
     personas: Sequence[Persona],
     concurrency: int,
     stimuli: dict[str, Stimulus] | None = None,
-) -> tuple[Fidelity, int]:
-    """Fidelity sui post con almeno una risposta, più il numero di risposte fallite."""
+    checkpoint: Path | None = None,
+    batch: int | None = None,
+) -> tuple[Fidelity | None, int]:
+    """Fidelity sui post con almeno una risposta, più il numero di risposte fallite.
+
+    None se il lotto finisce prima delle coppie: si rilancia con lo stesso checkpoint.
+    """
     stimuli = stimuli or {p.id: Stimulus(id=p.id, kind="post", text=p.text) for p in posts}
-    scores, failed = await _panel_scores(posts, stimuli, responder, personas, concurrency)
+    scores, failed, remaining = await _panel_scores(
+        posts, stimuli, responder, personas, concurrency, checkpoint, batch
+    )
+    if remaining:
+        return None, failed
     answered = [post for post in posts if scores.get(post.id)]
     if len(answered) < MIN_POSTS:
         raise ValueError(f"Servono almeno {MIN_POSTS} post con risposte, ne ho {len(answered)}")
@@ -154,7 +190,13 @@ async def main() -> int:
     # Un sottoinsieme va dichiarato nel basis: gli estremi gonfiano il tau.
     parser.add_argument("--note", help="aggiunta al basis, es. 'solo testo'")
     parser.add_argument("--no-images", action="store_true", help="ignora le immagini dei post")
+    # Per i run lunghi: ogni voto va nel checkpoint, si riprende da dove ci si è fermati.
+    parser.add_argument("--checkpoint", type=Path, help="file .jsonl dei voti, uno per run")
+    parser.add_argument("--batch", type=int, help="al massimo N risposte per lancio")
     args = parser.parse_args()
+    if args.batch is not None and args.checkpoint is None:
+        print("--batch serve con --checkpoint, altrimenti le risposte del lotto si perdono.")
+        return 1
     if not settings.openrouter_api_key:
         print("Serve OPENROUTER_API_KEY nel file .env.")
         return 1
@@ -167,10 +209,21 @@ async def main() -> int:
     save_uploads(uploads)
     try:
         fidelity, failed = await calibrate(
-            posts, build_responder(), PERSONAS, args.concurrency, stimuli
+            posts,
+            build_responder(),
+            PERSONAS,
+            args.concurrency,
+            stimuli,
+            args.checkpoint,
+            args.batch,
         )
     finally:
         delete_uploads(uploads)
+    if fidelity is None:
+        given = len(load_checkpoint(args.checkpoint))
+        print(f"Lotto finito: {given}/{len(posts) * len(PERSONAS)} voti, fallite {failed}.")
+        print("Rilancia lo stesso comando per il prossimo lotto.")
+        return 0
     if args.note:
         fidelity = fidelity.model_copy(update={"basis": f"{fidelity.basis}, {args.note}"})
     args.out.write_text(json.dumps(fidelity.model_dump(), ensure_ascii=False) + "\n", "utf-8")

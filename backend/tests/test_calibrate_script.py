@@ -106,3 +106,27 @@ def test_load_posts_rejects_duplicate_ids(tmp_path: Path) -> None:
     path.write_text(json.dumps([raw, raw]), "utf-8")
     with pytest.raises(ValueError, match="duplicat"):
         load_posts(path)
+
+
+async def test_batches_resume_from_checkpoint_and_end_with_fidelity(tmp_path: Path) -> None:
+    checkpoint = tmp_path / "risposte.jsonl"
+    responder = _ScoreByPost({f"p{i}": i for i in range(1, 6)})
+    personas = PERSONAS[:3]  # 15 coppie: lotti da 6, 6 e 3
+    first, _ = await calibrate(POSTS, responder, personas, 4, checkpoint=checkpoint, batch=6)
+    second, _ = await calibrate(POSTS, responder, personas, 4, checkpoint=checkpoint, batch=6)
+    assert first is None and second is None
+    assert len(checkpoint.read_text("utf-8").splitlines()) == 12
+    last, failed = await calibrate(POSTS, responder, personas, 4, checkpoint=checkpoint, batch=6)
+    assert last is not None and last.score == 1.0
+    assert failed == 0
+
+
+async def test_checkpoint_keeps_failed_pairs_out_for_the_next_batch(tmp_path: Path) -> None:
+    checkpoint = tmp_path / "risposte.jsonl"
+    responder = _ScoreByPost({f"p{i}": i for i in range(1, 6)}, frozenset({"p5"}))
+    fidelity, failed = await calibrate(
+        POSTS, responder, PERSONAS[:2], 4, checkpoint=checkpoint, batch=6
+    )
+    rows = [json.loads(line) for line in checkpoint.read_text("utf-8").splitlines()]
+    assert fidelity is None and failed == 1
+    assert len(rows) == 5 and "p5" not in {row["post"] for row in rows}
