@@ -1,6 +1,8 @@
+from pathlib import Path
+
 import pytest
 
-from scripts.calibrate import PublishedPost
+from scripts.calibrate import PublishedPost, checkpoint_rows
 from scripts.compare_actions import compare, panel_actions
 
 
@@ -39,3 +41,15 @@ def test_compare_puts_panel_shares_next_to_real_rates() -> None:
     assert react["tau"] is None  # stessa quota di reazioni nei due post: ordine indefinito
     assert summary["actions"]["scroll"]["real"] == pytest.approx(1 - 0.06 - 0.01)
     assert summary["answers"] == 4
+
+
+def test_compare_refuses_a_checkpoint_without_actions() -> None:
+    with pytest.raises(ValueError, match="senza azioni"):
+        compare([_post("p1", 10)], panel_actions([{"persona": "a", "post": "p1", "score": 2}]))
+
+
+def test_checkpoint_rows_skip_a_truncated_line_and_keep_the_action(tmp_path: Path) -> None:
+    path = tmp_path / "voti.jsonl"
+    full = '{"persona": "a", "post": "p1", "score": 3, "action": "react"}'
+    path.write_text(f'{full}\n{{"persona": "b", "po', "utf-8")
+    assert panel_actions(checkpoint_rows(path))["p1"] == {"react": 1}

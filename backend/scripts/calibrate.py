@@ -19,6 +19,7 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 from statistics import mean
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
@@ -77,19 +78,25 @@ def describe_basis(posts: Sequence[PublishedPost]) -> str:
     return f"{len(posts)} post Digitiamo pubblicati, {_month(days[0])}–{_month(days[-1])}"
 
 
-def load_checkpoint(path: Path | None) -> dict[tuple[str, str], int]:
-    """Voti già dati, per (persona, post). Solo id e voto: niente testi."""
+def checkpoint_rows(path: Path | None) -> list[dict[str, Any]]:
+    """Righe leggibili del checkpoint, con voto e azione. Solo id, voti e azioni: niente testi."""
     if path is None or not path.exists():
-        return {}
-    votes: dict[tuple[str, str], int] = {}
+        return []
+    rows = []
     for line in path.read_text("utf-8").splitlines():
         try:
             row = json.loads(line)
-            votes[(row["persona"], row["post"])] = row["score"]
-        except (json.JSONDecodeError, KeyError, TypeError):
+        except json.JSONDecodeError:
             # Riga troncata da uno spegnimento: quella coppia si richiede al prossimo lotto.
             continue
-    return votes
+        if isinstance(row, dict) and {"persona", "post", "score"} <= row.keys():
+            rows.append(row)
+    return rows
+
+
+def load_checkpoint(path: Path | None) -> dict[tuple[str, str], int]:
+    """Voti già dati, per (persona, post)."""
+    return {(row["persona"], row["post"]): row["score"] for row in checkpoint_rows(path)}
 
 
 async def _panel_scores(

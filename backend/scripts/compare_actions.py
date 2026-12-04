@@ -2,18 +2,19 @@
 
 Il panel sceglie la prima cosa che farebbe vedendo il post (reazione, commento, condivisione o
 scorri oltre): è un'azione per visualizzazione, come reazioni / impressioni nelle analytics.
+Una visualizzazione non è una persona (si può vedere un post più volte, e reagire e commentare):
+il confronto vale come ordine di grandezza, non al decimale.
 Legge un checkpoint di calibrate con il campo `action`. Da backend/:
     python -m scripts.compare_actions --posts POSTS.json --checkpoint VOTI.jsonl
 """
 
 import argparse
-import json
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
 from app.report.calibration import kendall_tau_b
-from scripts.calibrate import PublishedPost, load_posts
+from scripts.calibrate import PublishedPost, checkpoint_rows, load_posts
 
 # Azione del panel → conteggio delle analytics che le corrisponde.
 REAL_FIELD = {"react": "reactions", "comment": "comments", "share": "reposts"}
@@ -31,6 +32,8 @@ def panel_actions(rows: Iterable[Mapping[str, object]]) -> dict[str, Counter[str
 def compare(posts: Sequence[PublishedPost], counts: Mapping[str, Counter[str]]) -> dict:
     """Quote complessive panel contro reali e, per ogni azione, tau tra i due ordinamenti."""
     answered = [p for p in posts if counts.get(p.id)]
+    if not answered:
+        raise ValueError("Checkpoint senza azioni: rilancia calibrate con questa versione.")
     impressions = sum(p.impressions for p in answered)
     total = sum(sum(counts[p.id].values()) for p in answered)
     result: dict[str, dict[str, float | None]] = {}
@@ -55,9 +58,11 @@ def main() -> int:
     parser.add_argument("--posts", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     args = parser.parse_args()
-    lines = args.checkpoint.read_text("utf-8").splitlines()
-    rows = [json.loads(line) for line in lines if line.strip()]
-    summary = compare(load_posts(args.posts), panel_actions(rows))
+    try:
+        summary = compare(load_posts(args.posts), panel_actions(checkpoint_rows(args.checkpoint)))
+    except ValueError as error:
+        print(error)
+        return 1
     print(f"{summary['posts']} post, {summary['answers']} risposte con azione")
     print(f"{'azione':10} {'panel':>8} {'reale':>8} {'tau':>6}")
     for action, row in summary["actions"].items():
