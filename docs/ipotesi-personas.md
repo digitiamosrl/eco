@@ -1,15 +1,23 @@
 # Ipotesi e punti aperti sul pool di personas
 
-Il pool (`data/processed/personas.json`) si genera con `python -m scripts.generate_personas`
-(da `backend/`) a partire da `data/processed/linkedin_audience.json`, cioè dagli export Analytics
-della pagina LinkedIn: follower e visitatori, pesati allo stesso modo.
+Il pool si genera con `python -m scripts.generate_personas` (da `backend/`) a partire da
+`data/processed/linkedin_audience.json`, cioè dagli export Analytics della pagina LinkedIn
+(follower e visitatori, pesati allo stesso modo), e da `data/processed/istat/` per l'uso dell'IA.
+`personas.json` è il pool attivo, generato prima dei dati ISTAT; `personas-dati.json` è il pool
+nuovo, da confrontare con il panel umano prima di sostituirlo.
 
 ## Ipotesi, non dati (da sostituire)
 
-- **Atteggiamento verso l'AI e uso di LinkedIn.** L'export non li contiene. Le distribuzioni sono
-  dichiarate a mano in `HYPOTHESES` (`backend/app/personas/audience.py`) per evitare personas tutte
-  uguali. Solo un'indicazione: i commenti mediani sono 0, quindi prevalgono i lettori passivi.
-  **Da sostituire con dati reali** (sondaggio, CRM) appena ci sono.
+- **Uso dell'IA in azienda: dato, non ipotesi.** Dalla rilevazione ISTAT «Imprese e ICT»
+  (`data/processed/istat/ai_imprese.json`): la probabilità dipende da dimensione e settore, per
+  esempio 87% per un'informatica grande, 13% per una manifatturiera piccola. Misura l'azienda,
+  non la persona. Limiti in `data/processed/istat/README.md`.
+- **Atteggiamento verso l'AI.** Ipotesi, ma condizionata al dato: chi lavora in un'azienda che
+  usa già l'IA è più spesso curioso o entusiasta (`AI_ATTITUDE_BY_USE` in
+  `backend/app/personas/audience.py`). Nessuna fonte ufficiale italiana misura l'atteggiamento.
+- **Uso di LinkedIn.** Ancora un'ipotesi dichiarata in `HYPOTHESES`: l'export non lo contiene.
+  Solo un'indicazione: i commenti mediani sono 0, quindi prevalgono i lettori passivi.
+  **Da sostituire** con una stima dalle analytics della pagina (issue #37, punto 4).
 - **Nessuna distribuzione congiunta.** LinkedIn dà una distribuzione per attributo: seniority,
   dimensione, funzione, settore e regione sono accoppiati a caso. Una sola regola di coerenza:
   titolari e soci non guidano grandi aziende.

@@ -1,6 +1,7 @@
 """Genera il pool di personas dagli attributi del pubblico LinkedIn.
 
 Gli attributi si campionano da data/processed/linkedin_audience.json (non si inventano);
+l'uso dell'IA in azienda segue i dati ISTAT in data/processed/istat/;
 la descrizione di ciascuna persona la scrive PERSONA_MODEL. Da backend/, con la chiave nel .env:
     python -m scripts.generate_personas --count 30 --seed 1
 Poi in .env: PERSONAS_PATH=data/processed/personas.json
@@ -17,6 +18,7 @@ import httpx
 from app.config import REPO_ROOT, settings
 from app.engine.llm_client import LlmError, chat_json, load_prompt
 from app.models import Persona
+from app.personas.ai_use import load_ai_rates
 from app.personas.audience import pool_weights
 from app.personas.fallback import fallback_profile
 from app.personas.labels import ai_attitude_key, linkedin_use_key, role_of, sector_of
@@ -31,6 +33,8 @@ SIZE_TEXT = {
     "media": "media azienda (da 50 a 249 persone)",
     "grande": "grande azienda (250 persone o più)",
 }
+# Dal dato ISTAT/Eurostat sull'uso dell'IA nelle imprese (app/personas/ai_use.py).
+AI_USE_TEXT = {True: "si usa già in qualche attività", False: "non si usa ancora"}
 PROFILE_SCHEMA = {
     "type": "object",
     "properties": {"profile": {"type": "string", "minLength": 20, "maxLength": 900}},
@@ -66,6 +70,7 @@ async def _persona(
         sector=sector,
         company_size=SIZE_TEXT[attrs.company_size],
         region=attrs.region,
+        ai_use=AI_USE_TEXT[bool(attrs.uses_ai)],
         ai_attitude=attrs.ai_attitude,
         linkedin_use=attrs.linkedin_use,
     )
@@ -79,6 +84,7 @@ async def _persona(
             attrs.region,
             attrs.ai_attitude,
             attrs.linkedin_use,
+            AI_USE_TEXT[bool(attrs.uses_ai)],
         )
     return Persona(
         id=f"p{index + 1}",
@@ -115,7 +121,7 @@ async def main() -> int:
         return 1
     audience = json.loads(AUDIENCE_PATH.read_text(encoding="utf-8"))
     weights = pool_weights(audience, decision_makers_only=args.decision_makers_only)
-    people = sample_attributes(weights, args.count, args.seed)
+    people = sample_attributes(weights, args.count, args.seed, load_ai_rates())
     semaphore = asyncio.Semaphore(settings.panel_concurrency)
     async with httpx.AsyncClient(timeout=settings.llm_timeout_seconds) as client:
         try:
@@ -131,6 +137,7 @@ async def main() -> int:
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Scritte {len(personas)} personas in {out}")
     _compare(people, weights)
+    print(f"\nusano l'IA in azienda: {sum(bool(p.uses_ai) for p in people)}/{len(people)}")
     return 0
 
 
