@@ -1,6 +1,6 @@
 # Piano design e frontend
 
-Area di Fabio: `frontend/`, `design/`. Consegna: mercoledì 9 dicembre 2026, 8 mercoledì da 4 ore.
+Area di Fabio: `frontend/`, `design/`. Demo: 14–15 gennaio 2027 (era il 9 dicembre 2026).
 
 ## Da decidere con Salvo (entro il 21 ottobre)
 

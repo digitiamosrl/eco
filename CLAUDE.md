@@ -4,7 +4,7 @@ Istruzioni per Claude Code su questo repository. Leggi anche `README.md`.
 
 ## Il progetto
 
-POC interna Digitiamo: personas sintetiche costruite su dati reali valutano post LinkedIn (testo + immagine) e flussi di un prototipo. Scadenza fissa: 9 dicembre 2026, con circa 4 ore a settimana per persona. **Ogni scelta privilegia la cosa più semplice che funziona.** Se una richiesta allarga lo scope (vedi README), fallo notare prima di implementare.
+POC interna Digitiamo: personas sintetiche costruite su dati reali valutano post LinkedIn (testo + immagine) e flussi di un prototipo. Demo: 14–15 gennaio 2027 (spostata dal 9 dicembre 2026), con circa 4 ore a settimana per persona. **Ogni scelta privilegia la cosa più semplice che funziona.** Se una richiesta allarga lo scope (vedi README), fallo notare prima di implementare.
 
 ## Principi non negoziabili
 

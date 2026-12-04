@@ -1,6 +1,6 @@
 # Contratti backend: cosa manca
 
-Per: Salvo · Aggiornato al 10 novembre 2026 · Consegna 9 dicembre
+Per: Salvo · Aggiornato al 10 novembre 2026 · Demo 14–15 gennaio 2027
 
 Frontend e design system sono su `main` e sono pronti per tutti i punti qui sotto. Ogni punto indica cosa cambia nel contratto (`shared/schemas/`) e cosa vede l'utente finché il backend non lo implementa. Gli schemi sono già aggiornati. I campi nuovi sono facoltativi, così il backend di oggi continua a validare.
 

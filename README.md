@@ -2,7 +2,7 @@
 
 POC interna Digitiamo: un panel di personas sintetiche, costruite su dati reali, valuta contenuti prima della pubblicazione e segnala reazioni, obiezioni e passaggi fraintesi.
 
-**Consegna:** mercoledì 9 dicembre 2026 · 8 mercoledì da 4 ore.
+**Demo:** 14–15 gennaio 2027 (era il 9 dicembre 2026) · circa 4 ore a settimana per persona.
 
 ## Scope della POC
 
