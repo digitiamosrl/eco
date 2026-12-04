@@ -67,7 +67,9 @@ def test_sampler_assigns_ai_use_from_the_data() -> None:
     small = [p.uses_ai for p in people if p.company_size in ("micro", "piccola")]
     assert sum(big) / len(big) > sum(small) / len(small)
     indifferent = next(label for label in HYPOTHESES["ai_attitude"] if "indifferente" in label)
-    assert all(p.ai_attitude != indifferent for p in users)
+    others = [p for p in people if not p.uses_ai]
+    share = [sum(p.ai_attitude == indifferent for p in g) / len(g) for g in (users, others)]
+    assert share[0] < share[1]
     assert people == sample_attributes(weights, 200, seed=1, ai_rates=load_ai_rates())
 
 

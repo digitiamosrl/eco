@@ -46,7 +46,7 @@ HYPOTHESES: dict[str, dict[str, float]] = {
 # app/personas/ai_use.py) è più spesso curioso o entusiasta. Stesse etichette di HYPOTHESES,
 # che resta la distribuzione usata quando il dato non c'è. Vedi docs/ipotesi-personas.md.
 AI_ATTITUDE_BY_USE: dict[bool, dict[str, float]] = {
-    True: dict(zip(HYPOTHESES["ai_attitude"], (0.30, 0.30, 0.35, 0.05, 0.0), strict=True)),
+    True: dict(zip(HYPOTHESES["ai_attitude"], (0.28, 0.30, 0.32, 0.05, 0.05), strict=True)),
     False: dict(zip(HYPOTHESES["ai_attitude"], (0.05, 0.30, 0.20, 0.25, 0.20), strict=True)),
 }
 
