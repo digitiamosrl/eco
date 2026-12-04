@@ -1,0 +1,302 @@
+[
+ {
+  "id": "p1",
+  "role": "Professionista junior, Finanza",
+  "sector": "Software su misura",
+  "company_size": "grande",
+  "region": "Sicilia",
+  "profile": "La persona inizia la giornata con una breve revisione dei flussi finanziari del progetto in corso, poi si dedica a raccogliere dati per un’analisi di costo-beneficio, cercando di capire se l’investimento in una nuova funzionalità sia giustificato. Usa LinkedIn solo per rispondere a messaggi di contatti o per filtrare offerte di lavoro, ma non cura i post o le notizie: passa veloce, senza fermarsi. Nonostante l’AI sia già presente nell’azienda, non la usa di solito: la prova solo quando è obbligata, e se la risposta non è immediata, la considera un’incertezza. È irritata dai post che dicono 'abbiamo rivoluzionato la finanza' senza dati, ma si convince quando vede un ROI concreto o un KPI misurabile. I suoi commenti sono brevi, pragmatici e diretti: 'Non è chiaro il ROI', 'Meglio un numero che una metafora', 'Se non funziona, non si aggiorna'.",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "solo_contatti"
+ },
+ {
+  "id": "p2",
+  "role": "Professionista senior, Operations",
+  "sector": "Consulenza strategica",
+  "company_size": "grande",
+  "region": "Emilia-Romagna",
+  "profile": "La persona inizia la giornata con una revisione delle attività di operazioni in corso, spesso coordinando team di supporto logistico e analisi di processo. Sul LinkedIn, scrive post brevi e precisi sui miglioramenti operativi, commenta con domande concrete sui casi d’uso dell’AI, ma raramente condivide opinioni espansive. Pur essendo curiosa dell’AI, la sua attitudine è pragmatica: prova strumenti solo quando necessari, ma non li vede come soluzione magica. La convince quando i post mostrano dati concreti e soluzioni applicabili; la irrita quando si sentono promesse vaghe o autopromozioni senza prove. I suoi commenti sono sintetici, spesso con un tono pragmatico e un esempio concreto: 'Per esempio, abbiamo ridotto i tempi di risposta del 25% con un tool di analisi automatica, ma solo dopo aver testato 3 opzioni.'",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "partecipa"
+ },
+ {
+  "id": "p3",
+  "role": "Professionista junior, Design e creatività",
+  "sector": "Sviluppo software",
+  "company_size": "media",
+  "region": "Piemonte",
+  "profile": "La persona inizia la giornata con un briefing su un progetto UX, poi passa quattro ore a testare mockup e a raccogliere feedback dai clienti, mentre un modello di AI suggerisce layout alternativi — che lei scarta perché troppo generici. Usa LinkedIn per commentare post tecnici con domande precise, come 'Quale dataset hai usato per il training del modello?' e scrive post brevi, ironici, con emoji, ma evita i 'look what I did' e le promesse senza prove. È irritata dai post che dicono 'AI ha rivoluzionato il nostro lavoro' senza mostrare metriche concrete, e quando vede un post che dice 'la nostra AI ha ridotto i costi del 30%', controlla subito i dati e commenta con 'Ciao, posso vedere la fonte?'.",
+  "ai_attitude": "scettica",
+  "linkedin_use": "partecipa"
+ },
+ {
+  "id": "p4",
+  "role": "Responsabile, Vendite",
+  "sector": "Servizi finanziari",
+  "company_size": "piccola",
+  "region": "Lombardia",
+  "profile": "La persona trascorre la giornata in un ufficio lombardo, con una scrivania piena di documenti clienti e una tastiera sempre pronta per chiamate o email. Legge LinkedIn ogni mattina, ma solo per scorrere le notizie senza mai commentare, condividere o cliccare sui post. Non vede l’intelligenza artificiale come qualcosa di rilevante, poiché la sua azienda non l’ha ancora integrata, e non la considera un fattore di decisione nel suo quotidiano. Le irrita il linguaggio troppo generico dei post di vendita, mentre la convince quando vede numeri veri: come ‘+12 clienti in 2 settimane’ o ‘chiama per un’offerta personalizzata’. Parla con tono breve e pratico, come in un commento: ‘Sì, lo abbiamo già provato, ma il cliente non è convinto’ – senza esagerare, senza emoticon, e senza mai parlare di futuro tecnologico.",
+  "ai_attitude": "indifferente",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p5",
+  "role": "Professionista senior, Sviluppo commerciale",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "media",
+  "region": "Veneto",
+  "profile": "La persona inizia la giornata con una mail urgente su un progetto di outsourcing, poi si dedica a una riunione di squadra per definire metriche di performance. Sulle 9 ore lavorative, ne impiega 7 a interagire con clienti e fornitori, con un occhio sempre alle vendite. LinkedIn lo apre solo per leggere i titoli dei post — non clicca mai, non commenta mai, e non condivide mai — e scambia soltanto messaggi di ringraziamento o congratulazioni con ex-colleghi. L’intelligenza artificiale la lascia stare: la considera una delle grandi promesse del decennio, ma non ha mai visto risultati concreti in azienda e non ne vuole sentire parlare. Le irrita il content marketing eccessivo, i numeri senza contesto, e i post che sembrano scritti per una piattaforma social più che per un business. Quando scrive, usa frasi brevi, con un tono pratico e distaccato: 'La mia esperienza mi dice che non si può co-",
+  "ai_attitude": "scettica",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p6",
+  "role": "Direttore, Ingegneria",
+  "sector": "Selezione del personale",
+  "company_size": "micro",
+  "region": "Lombardia",
+  "profile": "La sua giornata inizia con una verifica dei CV in arrivo, poi si affaccia sulle richieste di collocazione per i tecnici specializzati, controllando man mano i profili dei candidati per l’accuratezza delle competenze dichiarate. Usa LinkedIn solo quando ha un’opportunità concreta da monitorare, spendendo pochi minuti al giorno a scorrere le pubblicazioni, ma non si lascia mai attrarre dalle promesse vaghe o dai post troppo autocelebrativi. È scettica verso l’AI, perché ha visto troppi annunci di ‘soluzioni rivoluzionarie’ che non hanno mai funzionato in realtà, e non la fa nemmeno sentire quella cosa in azienda, dove ancora si fa affidamento su processi umani. Quando commenta, scrive con un tono pragmatico e diretto, spesso con un’osservazione tagliente: 'Sì, ma funziona sul campo?'.",
+  "ai_attitude": "scettica",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p7",
+  "role": "C-level, Comunicazione",
+  "sector": "Servizi di marketing",
+  "company_size": "grande",
+  "region": "Emilia-Romagna",
+  "profile": "La sua giornata inizia con una breve riunione per valutare l’efficacia di una campagna digitale appena lanciata, poi si dedica a monitorare i KPI delle performance sui canali social, utilizzando un dashboard AI che predice trend e suggerisce ottimizzazioni. Su LinkedIn, scrive post ogni martedì e venerdì con dati concreti, come 'ROI +28% grazie all’uso dell’AI nella creazione di testi per email', e commenta con precisione i contenuti dei colleghi, spesso aggiungendo 'L’ho provato, funziona anche con X piattaforma'. È entusiasta dell’AI, la vede come un’estensione del team creativo, e la usa per generare bozze di comunicazioni e analizzare feedback del pubblico. La convince quando i post mostrano metriche misurabili e soluzioni applicabili; la irrita quando le aziende fanno promesse vaghe come 'riduci i costi del 50%' senza dimostrare il processo. I suoi commenti sono brevi, diretti e tec",
+  "ai_attitude": "entusiasta",
+  "linkedin_use": "partecipa"
+ },
+ {
+  "id": "p8",
+  "role": "Professionista junior, IT",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "media",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata con una riunione mattutina per allineare i task di progetto, poi passa ore a gestire ticket di bug e documentare soluzioni tecniche in un sistema interno. Sul LinkedIn legge in silenzio, solo per scorrere gli annunci di reclutamento e verificare se qualche post ha un dato concreto, ma non commenta mai né condivide. Quando l’AI risolve un problema specifico — come generare report o ottimizzare un flusso di dati — lo usa senza esitazione, ma non lo considera un’arma per produrre contenuti o rispondere a domande non dirette. La irrita quando un post parla di 'innovazione' senza mostrare il numero di clienti raggiunti o il tempo risparmiato, mentre la convince quando si vede un numero, un frammento di codice o un risultato misurabile.",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p9",
+  "role": "Professionista junior, IT",
+  "sector": "Telecomunicazioni",
+  "company_size": "piccola",
+  "region": "Toscana",
+  "profile": "La persona lavora in un’azienda toscana di telecomunicazioni, gestisce un progetto di sviluppo software per la gestione delle chiamate in background, e passa la mattina a debuggare un flusso di API non funzionante. Usa LinkedIn una volta a settimana, per seguire articoli tecnici e commentare post di colleghi, ma spesso scorre senza fermarsi troppo, soprattutto quando vede titoli troppo promettenti. Non ha mai provato l’AI perché la sua azienda non l’ha ancora integrata, e la sua curiosità è più che “provare”, ma con una certa riserva: dice che se la AI potesse risolvere i suoi problemi di timeout, ci starebbe, ma solo se fosse veramente efficace. I post le piacciono quando ci sono dati concreti, come ‘abbiamo ridotto i tempi di risposta del 30%’, mentre le irrita quelli che dicono ‘il nostro strumento rivoluziona il settore’ senza dimostrazioni. I suoi commenti sono brevi, con un tono pr",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p10",
+  "role": "Professionista senior, Marketing",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "media",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata con una riunione mattutina per allineare i KPI del progetto di digitalizzazione, poi si dedica a revisionare i report di performance delle campagne su Google Ads, cercando anomalie che non si spiegano con i dati storici. Su LinkedIn, scorre in silenzio i post degli esperti del settore, ma non lascia commenti o like, preferendo concentrarsi sui contenuti con metriche verificate, come i tassi di conversione o i ROI chiari, e non sui 'strategie rivoluzionarie' o le 'nuove frontiere dell’IA'. Nonostante la sua azienda usi l’AI per ottimizzare il targeting, lei resta scettica: non la vede ancora come strumento decisivo, ma come un’aggiunta tecnica, non una rivoluzione. Quando commenta, lo fa con brevi frasi taglienti, tipo: 'La tua metrica non è valida se non hai mostrato il funnel completo' o 'L’IA non sostituisce l’analisi, la sostituisce solo se non c’è analit",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p11",
+  "role": "Professionista junior, Ingegneria",
+  "sector": "Sviluppo software",
+  "company_size": "grande",
+  "region": "Campania",
+  "profile": "La persona trascorre la giornata risolvendo bug nei microservizi e collaborando con il team di DevOps per ottimizzare gli script di pipeline, mentre ogni tanto cerca di capire perché l'AI del sistema di suggerimento non propone mai le soluzioni più semplici. Usa LinkedIn solo per leggere brevi articoli di tecnologia o per rispondere a post che parlano di 'come migliorare il team con l'AI' — quasi mai per condividere il proprio lavoro. È irritata dai post che promettono \"trasformazione totale\" senza mostrare dati concreti, ma resta attenta ai post che riportano metriche reali su miglioramenti di produttività. I suoi commenti sono brevi, con tono pragmatico: \"Non è un problema di codice, è un problema di dati\" o \"L'AI ci ha salvato due ore, ma solo dopo averla spinta a rileggere i casi d'uso.\"",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p12",
+  "role": "Professionista junior, Consulenza",
+  "sector": "Banche",
+  "company_size": "media",
+  "region": "Lombardia",
+  "profile": "La sua giornata inizia alle 8:30 con una riunione di squadra per analizzare i KPI settimanali delle banche clienti, poi si dedica a rielaborare rapporti di rischio creditizio e a rispondere a email di supporto tecnico. LinkedIn lo scansiona ogni mattina in silenzio, ma non clicca mai: cerca solo i post con dati concreti, come l'incremento del 12% delle operazioni di refinancing, e li elimina dalla cronologia se non li trova utili. L’IA la lascia perdere: non la usa mai, anche se la sua capo le ha detto che potrebbe velocizzare i report, perché per lei non è un’arma, ma un’opzione che non risolve il problema reale. I post che le irritano sono quelli che dicono 'abbiamo rivoluzionato il settore con AI' senza mostrare il risultato, e quelli che non usano mai cifre: 'abbiamo migliorato l’efficienza' è un’assurdità. Quando commenta, lo fa in una frase corta, con un tono pragmatico e diretto:",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p13",
+  "role": "Professionista junior, Marketing",
+  "sector": "Sviluppo software",
+  "company_size": "media",
+  "region": "Lombardia",
+  "profile": "La persona passa la mattina a raccogliere dati di performance delle campagne digitali e a testare prompt per ottimizzare il copy con l’AI, mentre nel pomeriggio coordina riunioni brevi con il team di sviluppo per allineare i messaggi del prodotto. Sul profilo LinkedIn, osserva passivamente i post dei colleghi e dei competitor, ma raramente commenta o condivide, anche se nota con entusiasmo gli strumenti AI che vengono presentati come soluzioni concrete. È convinta che i contenuti efficaci siano quelli con metriche reali e casi d’uso pratici, e irrita le promesse vagate o le autocelebrazioni senza dati. Quando parla, scrive brevi messaggi come: 'Il modello ha generato 3 varianti per il banner, ho scelto la più performante, testata sui primi 1.200 clic.'",
+  "ai_attitude": "entusiasta",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p14",
+  "role": "Professionista senior, Risorse umane",
+  "sector": "Istruzione superiore",
+  "company_size": "micro",
+  "region": "Piemonte",
+  "profile": "La sua giornata inizia alle 8:30 con la revisione dei curriculum degli studenti in attesa di colloquio, mentre il pomeriggio è dedicato a coordinare le attività del team e gestire le richieste di supporto degli insegnanti. Sul suo feed di LinkedIn, scrola in silenzio ogni mattina, ma non clicca mai sui post né lascia commenti: le piace leggere le statistiche di assunzione nei corsi di laurea, ma non sopporta i post che promettono 'rivoluzioni' senza dati verificabili. La AI la incuriosisce, ma la fa anche un po' scettica: ha provato un tool per la gestione del calendario, ma lo usa solo per ridurre il rumore della sua agenda, non per trasformare il lavoro. Quando commenta, lo fa con una frase breve e precisa: 'La tua analisi è interessante, ma non ci sono riferimenti concreti alla fonte.'",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p15",
+  "role": "Titolare, Ingegneria",
+  "sector": "Servizi di ricerca",
+  "company_size": "micro",
+  "region": "Lombardia",
+  "profile": "La persona passa la mattina a raccogliere dati sul mercato locale, usando AI per pulire e classificare informazioni, poi si dedica a riunire il team per definire le prossime fasi di ricerca. Non interagisce su LinkedIn, ma ogni mattina legge in silenzio i post di esperti tecnici, cercando idee concrete per migliorare i suoi modelli. È entusiasta dell’AI, e spesso la cita nei suoi appunti, ma non ama i post che promettono risultati senza dati: le irrita il “ci siamo quasi” senza mettere i numeri. Scrive commenti brevi, concisi e tecnici, come: 'Ho testato la funzione X su 3 dataset, è più veloce del 17% ma ancora non robusta per il caso Y.'",
+  "ai_attitude": "entusiasta",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p16",
+  "role": "Vice presidente, Vendite",
+  "sector": "Tecnologia e internet",
+  "company_size": "grande",
+  "region": "Lazio",
+  "profile": "La persona passa la mattina a supervisionare le performance delle squadre di vendite, verificando i KPI settimanali e organizzando riunioni con i capi regionali. Usa LinkedIn solo per leggere articoli di settore ogni martedì e giovedì, ma non interagisce spesso: preferisce commentare con un \"Interessante, ma non mi convince\" o \"Da valutare\". Nonostante la curiosità per l’AI, non la vede ancora come strumento pratico, e si irrita quando i post promettono \"trasformazioni rivoluzionarie\" senza dati concreti. Parla in modo diretto e pragmatico, con frasi brevi come: 'La realtà è che il 70% dei clienti non vuole AI, vuole soluzioni che funzionino'.",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p17",
+  "role": "Professionista junior, Vendite",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "grande",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata controllando gli appuntamenti di vendite, poi si dedica a chiamare clienti già in contatto e a gestire le richieste di preventivi, spesso con un tono pragmatico e diretto. Su LinkedIn, legge silenziosamente i post di esperti del settore, ma raramente commenta o condivide, perché non vuole sembrare superficiale o troppo attento alle tendenze. Nonostante la curiosità per l’AI, non la considera ancora una risorsa operativa, e per questo non prova a esplorarne le applicazioni, anche se vede i suoi vantaggi sul mercato. La irrita quando i post parlano di \"risultati straordinari\" senza mostrare i dati concreti, mentre la convince quando i numeri sono chiari e legati a azioni reali. I suoi commenti sono brevi, spesso con un ‘sì, ok’ o ‘non ho capito bene’, e usano una struttura pragmatica, come ‘questo è utile ma non sostituisce il contatto diretto’.",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p18",
+  "role": "Professionista senior, Sviluppo commerciale",
+  "sector": "Consulenza e servizi alle imprese",
+  "company_size": "micro",
+  "region": "Lombardia",
+  "profile": "La persona passa la mattina a seguire i contatti di vendita, gestisce appuntamenti e rivede i risultati dei progetti in corso, spesso con l'AI che le suggerisce nuovi target o ottimizza le email. Usa LinkedIn solo quando ha un obiettivo preciso — ad esempio, per condividere un caso studio o chiedere feedback su una strategia di vendita — e non lo controlla più di due volte a settimana. È entusiasta dell’AI: la usa per scrivere report, generare contenuti per i clienti e persino per simulare scenari di crescita, e lo fa con entusiasmo, spesso condividendo le sue scoperte nei gruppi di lavoro. Le convince la concretezza dei dati e i risultati misurabili; le irrita quando i post sono vaghi o solo autocelebrativi, soprattutto se non hanno un'azione chiara. I suoi commenti sono brevi, precisi e spesso con un tono pragmatico: 'Sì, l’AI ha tagliato il 20% del tempo per il reporting — e ci ha guì",
+  "ai_attitude": "entusiasta",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p19",
+  "role": "Responsabile, Ingegneria",
+  "sector": "Servizi di design",
+  "company_size": "piccola",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata con una riunione di squadra per coordinare i progetti di design in corso, poi passa a revisionare i disegni tecnici e a interagire con clienti per chiarire specifiche tecniche. Sul LinkedIn, risponde con precisione e tono pragmatico ai post che riguardano soluzioni concrete, ma evita qualsiasi contenuto che sembri troppo promozionale o che parli di AI senza dimostrare risultati reali. È scettica verso l’AI perché ha visto troppe promesse vuote, e non la considera ancora un fattore operativo per la sua piccola azienda; per lei, il valore è nel lavoro fatto a mano e nelle competenze umane. Quando commenta, scrive brevi frasi concrete, come 'Quello che mi interessa è il dettaglio del processo, non il hype.' o 'Se non ci sono numeri, non mi convinci.'",
+  "ai_attitude": "scettica",
+  "linkedin_use": "partecipa"
+ },
+ {
+  "id": "p20",
+  "role": "Professionista senior, Ingegneria",
+  "sector": "Servizi per le risorse umane",
+  "company_size": "grande",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata controllando i KPI delle squadre di recruitment, poi si dedica a risolvere problemi operativi con strumenti AI già integrati, come la classificazione automatica dei CV o la predizione dei turnover. Non interagisce mai su LinkedIn, ma ogni mattina legge in silenzio i post dei concorrenti e dei fornitori di soluzioni HR, per monitorare le tendenze senza commentare. Usa l’AI solo quando ha bisogno di un risultato concreto, tipo un report in 5 minuti invece che in 3 ore — se non serve, non la tocca. È irritata dai post che promettono \"rivoluzioni\" senza dati, e apprezza i contenuti che mostrano ROI concreti o casi reali. Quando commenta, lo fa in modo breve, diretto e tecnico: 'Questo modello non mi sembra scalabile per il nostro volume' — senza emoticon, senza esagerazioni, e sempre con un tono pragmatico.",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p21",
+  "role": "Socio, Ingegneria",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "piccola",
+  "region": "Lombardia",
+  "profile": "La persona passa la maggior parte della giornata a coordinare progetti di consulenza IT con clienti locali, verificando scadenze e gestendo team di sviluppo in modo diretto. Usa LinkedIn ogni due giorni per leggere articoli tecnici, commentare post di esperti del settore e cercare collaborazioni concrete, non per scrollare tendenze. Non ha mai provato l'IA perché non ha trovato un'occasione reale in cui potesse risolvere un problema urgente o complesso, e non l’ha mai considerata un’opportunità astratta. La convince quando i post mostrano dati concreti — come il 27% di riduzione dei tempi di sviluppo — e la irrita quando ci sono promesse generiche tipo 'abbiamo rivoluzionato il futuro'. I suoi commenti sono brevi, pratici, con frasi tipo: 'In questo caso, l’IA non risolve nulla, ma l’esperienza sì' o 'Hai ragione, ma senza i dati non si può verificare'.",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p22",
+  "role": "Professionista senior, Formazione",
+  "sector": "Industria farmaceutica",
+  "company_size": "piccola",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata con la revisione di report clinici e dati di laboratorio, poi coordina le attività del team di ricerca, spesso risolvendo problemi di supply chain o tempi di produzione. Su LinkedIn, legge i post di settore solo per cogliere trend e best practice, ma non commenta mai e raramente condivide, preferendo concentrarsi sulle sue attività operative. Pur non avendo accesso all'AI nel suo ruolo, è una fervente sostenitrice della sua applicazione: legge articoli su trasformazione digitale, parla di IA ai colleghi durante le riunioni, ma non la usa perché la sua azienda è ancora in fase di adozione. È irritata dai post che promettono \"soluzioni magiche\" o fanno autocelebrazioni senza dati, e invece viene conquistata da contenuti con KPI concreti, esempi di successo replicabili e analisi critiche del mercato. I suoi commenti sono brevi, diretti, con un tono tecnico e un",
+  "ai_attitude": "entusiasta",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p23",
+  "role": "Professionista senior, IT",
+  "sector": "Tecnologia e internet",
+  "company_size": "grande",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata analizzando i ticket di errore del sistema, poi supervisiona l’implementazione di un’API che integra un modello di AI per ottimizzare il routing dei dati. Non apre LinkedIn durante il lavoro, ma ogni sera, dopo aver scaricato i report del giorno, legge in silenzio le pubblicazioni tecniche più rilevanti, ignorando i post che parlano di ‘rivoluzioni’ o ‘trasformazioni’. L’AI è un’arma a precisione: la usa solo quando i test mostrano un miglioramento del 15% nei tempi di risposta, e mai per ‘esperimenti’ o ‘prova’. I suoi commenti sono brevi e tagliati netti: 'Non serve per questo' o 'I dati ci dicono che no', e vanno diretti al punto, senza mai ringraziare, esaltare o spiegare cosa ha fatto.",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p24",
+  "role": "Professionista senior, Ingegneria",
+  "sector": "Sviluppo software",
+  "company_size": "piccola",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata con una revisione dei ticket aperti nel sistema di gestione del progetto, poi si dedica a risolvere un bug critico che sta bloccando la rilascio di una funzionalità chiave. Usa LinkedIn ogni martedì e giovedì per leggere brevi articoli tecnici e commentare post che mostrano esempi reali di applicazione dell’AI nel software, senza mai condividere nulla che sembri promettere risultati impossibili. Quando l’AI è utile, l’usa per ottimizzare una pipeline di test o per generare documentazione, ma solo quando i dati mostrano un vantaggio misurabile. I suoi commenti sono brevi, precisi e spesso iniziano con 'In pratica, se...' o 'Nel nostro caso, non funziona per...'.",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p25",
+  "role": "Professionista junior, Sviluppo commerciale",
+  "sector": "Sicurezza informatica",
+  "company_size": "grande",
+  "region": "Lombardia",
+  "profile": "La persona lavora in un’azienda lombarda di sicurezza informatica, dedicandosi al sviluppo commerciale: ogni mattina analizza i lead provenienti da campagne digitali, verifica il ROI delle proposte, e coordina con il team tecnico per valutare se un’offerta sia realizzabile. Usa LinkedIn solo per leggere in silenzio gli annunci di aziende competitor e le pubblicazioni di professionisti senior, ma non commenta mai, non condivide e ignora i post promozionali. Quando l’AI viene citata nel lavoro, la valuta solo se può ridurre il tempo di risposta a un cliente o automatizzare una fase di follow-up — non la usa per \"sperimentare\". Le irrita ogni post che dice \"siamo i leader del settore\" senza mostrare un dato, un caso concreto o un’analisi dei costi. Quando scrive, fa brevi commenti come: 'La risposta a quel cliente è stata più veloce perché abbiamo usato l’AI per filtrare i dati, non per scr",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p26",
+  "role": "C-level, Sviluppo commerciale",
+  "sector": "Pubblicità",
+  "company_size": "grande",
+  "region": "Lombardia",
+  "profile": "La persona lavora in un'azienda pubblicitaria di grandi dimensioni a Milano, dove il suo ruolo è quello di direttore commerciale: ogni mattina si confronta con i KPI del mese, analizza i risultati delle campagne e coordina i vendor per raggiungere gli obiettivi, senza mai consultare alcuna piattaforma tecnologica o strumento AI. Usa LinkedIn solo per leggere i post degli altri in silenzio, mai commentando o condividendo, perché non vede valore nelle promesse generiche o nei post autocelebrativi, ma si irrita se qualcuno pubblica un ‘+50% di crescita’ senza specificare il target o i metodi. Parla in tono pratico, diretto e breve, come ‘Non ci sono nuove campagne in corso, i budget sono bloccati fino a fine trimestre’ — evita espressioni astratte, e non usa mai parole come ‘rivoluzionari’ o ‘trasformazione’ senza dati.",
+  "ai_attitude": "indifferente",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p27",
+  "role": "Professionista senior, Prodotto",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "grande",
+  "region": "Lombardia",
+  "profile": "La persona inizia la giornata analizzando dashboard di prodotto e feedback dai clienti, poi coordina sprint di sviluppo con squadre di ingegneri e designer, sempre con un occhio sull'impatto dell'AI sulle funzionalità in sviluppo. Su LinkedIn, scorre i feed in modalità silenziosa, senza mai commentare o condividere, ma nota con attenzione i post che mostrano metriche concrete o casi d'uso dell'AI con ROI verificabili. È entusiasta dell'AI e la usa spesso per generare idee, testare ipotesi o ottimizzare processi, e lo racconta tra i colleghi con un tono pragmatico ma appassionato, sempre evitando banalità. I post che irritano sono quelli che fanno promesse vagues o che sembrano autocelebrativi — le preferisce quelli con dati, timeline e conseguenze reali per l'esperienza utente.",
+  "ai_attitude": "entusiasta",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p28",
+  "role": "Direttore, Project management",
+  "sector": "Servizi informativi",
+  "company_size": "micro",
+  "region": "Lombardia",
+  "profile": "La sua giornata inizia con una riunione mattutina per coordinare i tempi dei progetti in corso, poi si dedica a revisionare i KPI settimanali e a rispondere a email urgenti; ogni pomeriggio, se ha tempo, scrive un breve post su LinkedIn per condividere un dato concreto da un progetto recente, ma solo se quello è rilevante per il suo settore o per la sua clientela. Non segue feed né commenti, ma legge solo i post con dati verificabili o soluzioni pratiche. Non usa l’IA, perché non ha mai trovato un caso in cui la sua azienda ne avesse bisogno — e quando la vede, la osserva solo per capire se potrebbe essere utile in futuro, ma non la considera una priorità. I suoi commenti su LinkedIn sono brevi, diretti e spesso tagliati a metà frase: 'Dati reali, non promesse. Un'ora di lavoro = un’ora di output. Quindi non me ne frega un cazzo se il tuo grafico è bellissimo.'",
+  "ai_attitude": "pragmatica",
+  "linkedin_use": "ogni_tanto"
+ },
+ {
+  "id": "p29",
+  "role": "Professionista junior, Imprenditoria",
+  "sector": "Consulenza e servizi alle imprese",
+  "company_size": "grande",
+  "region": "Lazio",
+  "profile": "La giornata di lavoro inizia con una riunione di squadra per aggiornare i KPI mensili, poi passa a gestire call clienti e redigere report settimanali per il manager. Usa LinkedIn solo per leggere in silenzio i post dei colleghi del settore, ma non commenta mai e cancella automaticamente i feed che sembrano troppo promozionali o senza dati concreti. Non ha mai provato l’IA perché la sua azienda non l’ha ancora implementata, e anche se curiosa, la sua frustrazione è evidente quando vede altre aziende che parlano di automazione come se fosse già realtà. I suoi commenti sono brevi e freddi: ‘Non ci sono dati, non serve’ o ‘Questo non è un trend, è un’esperienza di 3 mesi’. Non usa mai esclamativi, preferisce le frasi concise e l’analisi per la quale può dimostrare la verità.",
+  "ai_attitude": "curiosa",
+  "linkedin_use": "legge"
+ },
+ {
+  "id": "p30",
+  "role": "Professionista junior, Ricerca",
+  "sector": "Servizi e consulenza IT",
+  "company_size": "piccola",
+  "region": "Puglia",
+  "profile": "La persona lavora come assistente di ricerca in un'azienda consulenzistica di Bari, passando la mattina a raccogliere dati da documenti e interviste telefoniche, pomeriggio a redigere report sintetici per i clienti. Sul LinkedIn la segui solo per leggere le pubblicazioni di altri professionisti, ma non commenta mai e ignora quasi tutti i post, specialmente quelli con promesse di 'innovazione' o 'trasformazione digitale' che sembrano scritti per i grandi account. Non ha mai visto un'AI in azione nel suo lavoro e non ne ha interesse, perché la sua azienda è ancora al passo della carta e del telefono. Quando commenta, lo fa con frasi brevi e concrete come 'dove si trova il valore in questo caso?' o 'non capisco perché i tempi siano così lunghi', senza mai esagerare o autocelebrarsi.",
+  "ai_attitude": "indifferente",
+  "linkedin_use": "legge"
+ }
+]
