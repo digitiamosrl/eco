@@ -116,7 +116,9 @@ async def test_batches_resume_from_checkpoint_and_end_with_fidelity(tmp_path: Pa
     first, _ = await calibrate(POSTS, responder, personas, 4, checkpoint=checkpoint, batch=6)
     second, _ = await calibrate(POSTS, responder, personas, 4, checkpoint=checkpoint, batch=6)
     assert first is None and second is None
-    assert len(checkpoint.read_text("utf-8").splitlines()) == 12
+    lines = checkpoint.read_text("utf-8").splitlines()
+    assert len(lines) == 12
+    assert json.loads(lines[0])["action"] == "scroll"
     last, failed = await calibrate(POSTS, responder, personas, 4, checkpoint=checkpoint, batch=6)
     assert last is not None and last.score == 1.0
     assert failed == 0

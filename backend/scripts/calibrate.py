@@ -119,7 +119,12 @@ async def _panel_scores(
             print(f"Saltato {persona.id} / {post.id}: {error}")
             return post.id, None
         if response is not None and checkpoint is not None:
-            row = {"persona": persona.id, "post": post.id, "score": response.score}
+            row = {
+                "persona": persona.id,
+                "post": post.id,
+                "score": response.score,
+                "action": response.action,  # per confrontare le azioni con le analytics
+            }
             with checkpoint.open("a", encoding="utf-8") as file:
                 file.write(json.dumps(row) + "\n")
         return post.id, None if response is None else response.score
